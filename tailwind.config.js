@@ -1,0 +1,1 @@
+export default { content: ['./index.html', './src/**/*.{vue,js}'], theme: { extend: { colors: { ink: '#17243b', muted: '#71809a', canvas: '#f7f9fc', blue: { 50: '#eff6ff', 600: '#2f6fe4' } } } }, plugins: [] }
