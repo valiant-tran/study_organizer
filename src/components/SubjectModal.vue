@@ -1,0 +1,8 @@
+<script setup>
+import { ref, watch } from 'vue'
+const props=defineProps({open:Boolean}), emit=defineEmits(['close','save'])
+const name=ref(''), description=ref(''), error=ref('')
+watch(()=>props.open,open=>{if(open){name.value='';description.value='';error.value=''}})
+function submit(){if(!name.value.trim()){error.value='Add a subject name to continue.';return}emit('save',{name:name.value.trim(),description:description.value.trim()})}
+</script>
+<template><div v-if="open" class="backdrop" @click.self="emit('close')"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="dialog-title"><div class="flex justify-between"><div><p class="eyebrow">MAKE ROOM TO LEARN</p><h2 id="dialog-title">Add a subject</h2><p class="muted">Give your study time a place to live.</p></div><button class="close" aria-label="Close" @click="emit('close')">✕</button></div><form @submit.prevent="submit"><label>Subject name<input v-model="name" autofocus maxlength="60" placeholder="e.g. Environmental science"></label><label>Description <span class="muted">(optional)</span><textarea v-model="description" maxlength="240" placeholder="What are you hoping to understand?"></textarea></label><p v-if="error" role="alert" class="error">{{error}}</p><div class="actions"><button type="button" class="secondary" @click="emit('close')">Cancel</button><button class="primary">Create subject ↗</button></div></form></section></div></template>
