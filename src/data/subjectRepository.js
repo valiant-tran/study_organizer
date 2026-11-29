@@ -1,4 +1,3 @@
-import { initialSubjects } from './subjects.js'
 import { supabase } from '../lib/supabase.js'
 
 const storageKey = 'study-organizer-data-v1'
@@ -25,16 +24,15 @@ function createLocalSubject(subject) {
 function localSubjects() {
   try {
     const saved = localStorage.getItem(storageKey)
-    if (saved) return JSON.parse(saved)
-    const seeded = initialSubjects.map(subject => ({
-      ...subject,
-      sessions: subject.sessions.map((session, index) => ({
-        ...session,
-        id: `${subject.id}-sample-${index}`,
-      })),
-    }))
-    localStorage.setItem(storageKey, JSON.stringify(seeded))
-    return seeded
+    if (saved) {
+      const subjects = JSON.parse(saved)
+      const withoutSampleSubjects = subjects.filter(subject => !['bio', 'stats', 'history'].includes(subject.id))
+      if (withoutSampleSubjects.length !== subjects.length) {
+        persistLocal(withoutSampleSubjects)
+      }
+      return withoutSampleSubjects
+    }
+    return []
   } catch {
     return initialSubjects
   }
