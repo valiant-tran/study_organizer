@@ -2,6 +2,25 @@ import { initialSubjects } from './subjects.js'
 import { supabase } from '../lib/supabase.js'
 
 const storageKey = 'study-organizer-data-v1'
+let localFallbackActive = false
+
+function isMissingStudyTable(error) {
+  return error?.code === 'PGRST205'
+    || error?.message?.includes("Could not find the table 'public.study_subjects'")
+    || error?.message?.includes("Could not find the table 'public.study_sessions'")
+}
+
+export function isUsingLocalFallback() {
+  return localFallbackActive
+}
+
+function createLocalSubject(subject) {
+  localFallbackActive = true
+  const subjects = localSubjects()
+  const created = { ...subject, id: crypto.randomUUID(), sessions: [] }
+  persistLocal([...subjects, created])
+  return created
+}
 
 function localSubjects() {
   try {
@@ -44,6 +63,10 @@ export async function loadSubjects() {
     .from('study_subjects')
     .select('id, name, description, created_at')
     .order('created_at', { ascending: true })
+  if (isMissingStudyTable(subjectError)) {
+    localFallbackActive = true
+    return localSubjects()
+  }
   throwIfError(subjectError)
 
   const ids = subjectRows.map(subject => subject.id)
@@ -54,6 +77,10 @@ export async function loadSubjects() {
       .select('id, subject_id, topic, description, started_at, duration_minutes, notes, reflection')
       .in('subject_id', ids)
       .order('started_at', { ascending: false })
+    if (isMissingStudyTable(error)) {
+      localFallbackActive = true
+      return localSubjects()
+    }
     throwIfError(error)
     sessionRows = data
   }
@@ -76,10 +103,7 @@ export async function loadSubjects() {
 
 export async function createSubject(subject) {
   if (!supabase) {
-    const subjects = localSubjects()
-    const created = { ...subject, id: crypto.randomUUID(), sessions: [] }
-    persistLocal([...subjects, created])
-    return created
+    return createLocalSubject(subject)
   }
 
   const { data: { user }, error: userError } = await supabase.auth.getUser()
@@ -91,6 +115,7 @@ export async function createSubject(subject) {
     .insert({ ...subject, user_id: user.id })
     .select('id, name, description')
     .single()
+  if (isMissingStudyTable(error)) return createLocalSubject(subject)
   throwIfError(error)
   return { ...data, sessions: [] }
 }
@@ -124,6 +149,15 @@ export async function createStudySession(subjectId, session) {
     })
     .select('id, subject_id, topic, description, started_at, duration_minutes, notes, reflection')
     .single()
+  if (isMissingStudyTable(error)) {
+    localFallbackActive = true
+    const subjects = localSubjects()
+    const updated = subjects.map(subject => subject.id === subjectId
+      ? { ...subject, sessions: [{ ...session, id: crypto.randomUUID() }, ...subject.sessions] }
+      : subject)
+    persistLocal(updated)
+    return updated.find(subject => subject.id === subjectId)?.sessions[0] ?? null
+  }
   throwIfError(error)
   return {
     id: data.id,
