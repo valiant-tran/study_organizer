@@ -20,7 +20,7 @@ Create a production build with `npm run build`.
 
 ## Supabase setup
 
-Copy `.env.example` to `.env.local` and set `VITE_SUPABASE_URL` and
+Copy `.env.example` to `.env` and set `VITE_SUPABASE_URL` and
 `VITE_SUPABASE_ANON_KEY` to your Supabase project URL and publishable/anon key.
 Apply both `supabase/schema.sql` and
 `supabase/migrations/20261128000000_create_study_data.sql` in the Supabase SQL
