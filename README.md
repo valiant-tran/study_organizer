@@ -22,21 +22,30 @@ Create a production build with `npm run build`.
 
 Copy `.env.example` to `.env.local` and set `VITE_SUPABASE_URL` and
 `VITE_SUPABASE_ANON_KEY` to your Supabase project URL and publishable/anon key.
-Apply `supabase/migrations/20261128000000_create_study_data.sql` in the Supabase
-SQL editor. The tables use row-level security and are scoped to the signed-in
-user. Do not put a service-role key in the frontend.
+Apply both `supabase/schema.sql` and
+`supabase/migrations/20261128000000_create_study_data.sql` in the Supabase SQL
+editor. They create the user profile, subject, and study-session tables with
+row-level security scoped to the signed-in user. Do not put a service-role key
+in the frontend.
+
+For password reset, set the Supabase Site URL to `http://localhost:5173` and
+add `http://localhost:5173/reset-password` as a Redirect URL.
 
 Until Supabase is configured, the app uses browser local storage seeded with
 sample subjects. Configured Supabase access requires a signed-in user; the Login
-Page/authentication handoff is intentionally left to Aflin.
+The authentication pages are available at `/login`, `/signup`,
+`/forgot-password`, and `/reset-password`.
 
 ## File layout
 
-    src/components/  Reusable interface pieces (SubjectModal)
+    src/components/  Reusable interface pieces and auth controls
     src/data/        Sample data, summary helpers, and persistence adapter
-    src/lib/         Supabase client setup
-    supabase/        Database migrations
-    src/pages/       Page-level views (MainPage)
+    src/lib/         Supabase client and auth helpers
+    src/layouts/     Authentication layout
+    src/router/      Auth-aware application routes
+    src/views/       Home and authentication views
+    supabase/        Profile and study-data SQL
+    src/pages/       Main Page workspace
     src/App.vue      App composition
     src/main.js      Vue entry point and global styles
     src/style.css    Tailwind directives and shared visual styles
@@ -45,6 +54,5 @@ Page/authentication handoff is intentionally left to Aflin.
 
 The Main Page supports subject overview, navigation, filtering, and adding a
 subject. Subjects and study-session records persist in Supabase after the
-migration and authentication are configured; local demo data persists in that
-browser. Login and the interactive study-session workflow remain out of scope
-for this handoff.
+SQL scripts and authentication are configured; local demo data persists in
+that browser. The interactive study-session workflow remains follow-up work.
