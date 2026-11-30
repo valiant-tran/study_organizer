@@ -34,7 +34,7 @@ function localSubjects() {
     }
     return []
   } catch {
-    return initialSubjects
+    return []
   }
 }
 
@@ -118,6 +118,43 @@ export async function createSubject(subject) {
   return { ...data, sessions: [] }
 }
 
+function localUpdateSubject(subjectId, updates) {
+  localFallbackActive = true
+  const updatedSubjects = localSubjects().map(subject => subject.id === subjectId ? { ...subject, ...updates } : subject)
+  persistLocal(updatedSubjects)
+  return updatedSubjects.find(subject => subject.id === subjectId) ?? null
+}
+
+export async function updateSubject(subjectId, updates) {
+  if (!supabase) return localUpdateSubject(subjectId, updates)
+
+  const { data, error } = await supabase
+    .from('study_subjects')
+    .update({ name: updates.name, description: updates.description ?? '' })
+    .eq('id', subjectId)
+    .select('id, name, description')
+    .single()
+  if (isMissingStudyTable(error)) return localUpdateSubject(subjectId, updates)
+  throwIfError(error)
+  return data
+}
+
+export async function deleteSubject(subjectId) {
+  if (!supabase) {
+    localFallbackActive = true
+    persistLocal(localSubjects().filter(subject => subject.id !== subjectId))
+    return
+  }
+
+  const { error } = await supabase.from('study_subjects').delete().eq('id', subjectId)
+  if (isMissingStudyTable(error)) {
+    localFallbackActive = true
+    persistLocal(localSubjects().filter(subject => subject.id !== subjectId))
+    return
+  }
+  throwIfError(error)
+}
+
 export async function createStudySession(subjectId, session) {
   if (!supabase) {
     const subjects = localSubjects()
@@ -166,4 +203,68 @@ export async function createStudySession(subjectId, session) {
     notes: data.notes,
     reflection: data.reflection,
   }
+}
+
+function localUpdateSession(subjectId, sessionId, updates) {
+  localFallbackActive = true
+  const subjects = localSubjects().map(subject => subject.id === subjectId
+    ? { ...subject, sessions: subject.sessions.map(session => session.id === sessionId ? { ...session, ...updates } : session) }
+    : subject)
+  persistLocal(subjects)
+  return subjects.find(subject => subject.id === subjectId)?.sessions.find(session => session.id === sessionId) ?? null
+}
+
+export async function updateStudySession(subjectId, sessionId, session) {
+  if (!supabase) return localUpdateSession(subjectId, sessionId, session)
+
+  const { data, error } = await supabase
+    .from('study_sessions')
+    .update({
+      topic: session.topic,
+      description: session.description ?? '',
+      duration_minutes: session.minutes,
+      notes: session.notes ?? '',
+      reflection: session.reflection ?? '',
+    })
+    .eq('id', sessionId)
+    .eq('subject_id', subjectId)
+    .select('id, topic, description, started_at, duration_minutes, notes, reflection')
+    .single()
+  if (isMissingStudyTable(error)) return localUpdateSession(subjectId, sessionId, session)
+  throwIfError(error)
+  return {
+    id: data.id,
+    topic: data.topic,
+    description: data.description,
+    date: new Date(data.started_at).toLocaleDateString(),
+    minutes: data.duration_minutes,
+    notes: data.notes,
+    reflection: data.reflection,
+  }
+}
+
+export async function deleteStudySession(subjectId, sessionId) {
+  if (!supabase) {
+    localFallbackActive = true
+    const subjects = localSubjects().map(subject => subject.id === subjectId
+      ? { ...subject, sessions: subject.sessions.filter(session => session.id !== sessionId) }
+      : subject)
+    persistLocal(subjects)
+    return
+  }
+
+  const { error } = await supabase
+    .from('study_sessions')
+    .delete()
+    .eq('id', sessionId)
+    .eq('subject_id', subjectId)
+  if (isMissingStudyTable(error)) {
+    localFallbackActive = true
+    const subjects = localSubjects().map(subject => subject.id === subjectId
+      ? { ...subject, sessions: subject.sessions.filter(session => session.id !== sessionId) }
+      : subject)
+    persistLocal(subjects)
+    return
+  }
+  throwIfError(error)
 }
