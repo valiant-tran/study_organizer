@@ -42,12 +42,12 @@ async function onSubmit() {
   <AuthLayout title="Welcome back" subtitle="Log in to continue your study sessions.">
     <form class="space-y-5" novalidate @submit.prevent="onSubmit">
       <AlertMessage v-if="notice" variant="success">{{ notice }}</AlertMessage>
-      <AlertMessage v-if="formError">{{ formError }}</AlertMessage>
+      <AlertMessage v-if="formError" aria-live="assertive">{{ formError }}</AlertMessage>
 
-      <BaseInput v-model="form.email" label="Email" type="email" autocomplete="email" placeholder="you@example.com" :error="errors.email" />
+      <BaseInput v-model="form.email" label="Email" type="email" autocomplete="email" placeholder="you@example.com" :error="errors.email" required />
 
       <div>
-        <BaseInput v-model="form.password" label="Password" type="password" autocomplete="current-password" :error="errors.password" />
+        <BaseInput v-model="form.password" label="Password" type="password" autocomplete="current-password" :error="errors.password" required />
         <div class="mt-2 text-right">
           <RouterLink to="/forgot-password" class="text-sm font-medium text-blue-700 hover:text-blue-900 hover:underline">
             Forgot password?
@@ -56,6 +56,12 @@ async function onSubmit() {
       </div>
 
       <BaseButton :loading="loading">{{ loading ? 'Logging in…' : 'Log in' }}</BaseButton>
+
+      <p class="text-center text-sm text-gray-600">
+        <RouterLink to="/privacy" class="font-medium text-blue-700 hover:text-blue-900 hover:underline">Privacy Policy</RouterLink>
+        <span aria-hidden="true"> · </span>
+        <RouterLink to="/terms" class="font-medium text-blue-700 hover:text-blue-900 hover:underline">Terms of Service</RouterLink>
+      </p>
 
       <p class="text-center text-sm text-gray-600">
         New here?

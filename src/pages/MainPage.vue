@@ -4,6 +4,7 @@ import { useRouter } from 'vue-router'
 import SubjectModal from '../components/SubjectModal.vue'
 import StudySessionModal from '../components/StudySessionModal.vue'
 import SessionEditModal from '../components/SessionEditModal.vue'
+import AccountPrivacyPanel from '../components/AccountPrivacyPanel.vue'
 import { totalMinutes } from '../data/subjects.js'
 import { createStudySession, createSubject, deleteStudySession, deleteSubject, isUsingLocalFallback, loadSubjects, updateStudySession, updateSubject } from '../data/subjectRepository.js'
 import { signOut, useAuth } from '../lib/auth.js'
@@ -15,6 +16,7 @@ const editingSubject = ref(null)
 const sessionModal = ref(false)
 const editingSession = ref(null)
 const sessionEditModal = ref(false)
+const accountPanel = ref(false)
 const loading = ref(true)
 const error = ref('')
 const persistenceNotice = ref(false)
@@ -125,13 +127,17 @@ async function logout() {
   await signOut()
   router.replace('/login')
 }
+
+function accountDeleted() {
+  router.replace('/login')
+}
 </script>
 
 <template>
   <div class="page">
     <header class="top">
       <button class="brand" @click="active = 'all'"><b>▥</b> study<span>space</span></button>
-      <div class="user">◷ &nbsp;<strong>{{ hours }}</strong> hrs studied <i>{{ displayName.slice(0, 1).toUpperCase() }}</i><b>{{ displayName }}</b><button class="logout" type="button" @click="logout">Log out</button></div>
+      <div class="user">◷ &nbsp;<strong>{{ hours }}</strong> hrs studied <i>{{ displayName.slice(0, 1).toUpperCase() }}</i><b>{{ displayName }}</b><button class="account-button" type="button" @click="accountPanel = true">Account &amp; privacy</button><button class="logout" type="button" @click="logout">Log out</button></div>
     </header>
     <aside class="side">
       <p class="eyebrow">WORKSPACE</p>
@@ -162,5 +168,6 @@ async function logout() {
     <SubjectModal :open="modal" :subject="editingSubject" @close="modal = false; editingSubject = null" @save="addSubject" />
     <StudySessionModal :open="sessionModal" :subject-name="chosen?.name" @close="sessionModal = false" @save="saveSession" />
     <SessionEditModal :open="sessionEditModal" :session="editingSession" @close="sessionEditModal = false; editingSession = null" @save="saveEditedSession" />
+    <AccountPrivacyPanel :open="accountPanel" @close="accountPanel = false" @deleted="accountDeleted" />
   </div>
 </template>

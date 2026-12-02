@@ -6,24 +6,17 @@ import BaseInput from '@/components/BaseInput.vue'
 import BaseButton from '@/components/BaseButton.vue'
 import AlertMessage from '@/components/AlertMessage.vue'
 import { signUp, friendlyError } from '@/lib/auth'
-import {
-  MIN_PASSWORD_LENGTH,
-  validateConfirm,
-  validateEmail,
-  validateName,
-  validatePassword,
-} from '@/lib/validation'
+import { MIN_PASSWORD_LENGTH, validateConfirm, validateEmail, validatePassword } from '@/lib/validation'
 
 const router = useRouter()
 
-const form = reactive({ name: '', email: '', password: '', confirm: '' })
-const errors = reactive({ name: '', email: '', password: '', confirm: '' })
+const form = reactive({ email: '', password: '', confirm: '' })
+const errors = reactive({ email: '', password: '', confirm: '' })
 const formError = ref('')
 const loading = ref(false)
 const confirmationSentTo = ref('')
 
 async function onSubmit() {
-  errors.name = validateName(form.name)
   errors.email = validateEmail(form.email)
   errors.password = validatePassword(form.password)
   errors.confirm = validateConfirm(form.password, form.confirm)
@@ -33,7 +26,7 @@ async function onSubmit() {
   loading.value = true
   try {
     const email = form.email.trim()
-    const { needsConfirmation } = await signUp({ name: form.name.trim(), email, password: form.password })
+    const { needsConfirmation } = await signUp({ email, password: form.password })
     if (needsConfirmation) {
       confirmationSentTo.value = email
     } else {
@@ -65,10 +58,9 @@ async function onSubmit() {
     </div>
 
     <form v-else class="space-y-5" novalidate @submit.prevent="onSubmit">
-      <AlertMessage v-if="formError">{{ formError }}</AlertMessage>
+      <AlertMessage v-if="formError" aria-live="assertive">{{ formError }}</AlertMessage>
 
-      <BaseInput v-model="form.name" label="Name" autocomplete="name" placeholder="Your name" :error="errors.name" />
-      <BaseInput v-model="form.email" label="Email" type="email" autocomplete="email" placeholder="you@example.com" :error="errors.email" />
+      <BaseInput v-model="form.email" label="Email" type="email" autocomplete="email" placeholder="you@example.com" :error="errors.email" required />
       <BaseInput
         v-model="form.password"
         label="Password"
@@ -76,10 +68,21 @@ async function onSubmit() {
         autocomplete="new-password"
         :hint="`At least ${MIN_PASSWORD_LENGTH} characters.`"
         :error="errors.password"
+        required
       />
-      <BaseInput v-model="form.confirm" label="Confirm password" type="password" autocomplete="new-password" :error="errors.confirm" />
+      <BaseInput v-model="form.confirm" label="Confirm password" type="password" autocomplete="new-password" :error="errors.confirm" required />
 
       <BaseButton :loading="loading">{{ loading ? 'Creating account…' : 'Sign up' }}</BaseButton>
+
+      <p class="text-center text-sm text-gray-600">
+        <RouterLink to="/privacy" class="font-medium text-blue-700 hover:text-blue-900 hover:underline">Privacy Policy</RouterLink>
+        <span aria-hidden="true"> · </span>
+        <RouterLink to="/terms" class="font-medium text-blue-700 hover:text-blue-900 hover:underline">Terms of Service</RouterLink>
+      </p>
+
+      <p class="text-center text-sm leading-6 text-gray-600">
+        By creating an account, you agree to our Terms of Service and acknowledge our Privacy Policy.
+      </p>
 
       <p class="text-center text-sm text-gray-600">
         Already have an account?

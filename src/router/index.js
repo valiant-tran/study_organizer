@@ -33,6 +33,18 @@ const routes = [
     component: () => import('@/views/auth/ResetPasswordView.vue'),
     meta: { title: 'Reset password' },
   },
+  {
+    path: '/privacy',
+    name: 'privacy',
+    component: () => import('@/views/PrivacyView.vue'),
+    meta: { title: 'Privacy Policy' },
+  },
+  {
+    path: '/terms',
+    name: 'terms',
+    component: () => import('@/views/TermsView.vue'),
+    meta: { title: 'Terms of Service' },
+  },
   { path: '/:pathMatch(.*)*', redirect: '/' },
 ]
 

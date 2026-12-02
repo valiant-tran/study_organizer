@@ -67,15 +67,12 @@ export function friendlyError(error) {
   return message
 }
 
-export async function signUp({ name, email, password }) {
+export async function signUp({ email, password }) {
   const client = requireClient()
   const { data, error } = await client.auth.signUp({
     email,
     password,
-    options: {
-      data: { full_name: name },
-      emailRedirectTo: `${window.location.origin}/`,
-    },
+    options: { emailRedirectTo: `${window.location.origin}/` },
   })
   if (error) throw error
   // With "Confirm email" enabled in Supabase, no session is returned until the
@@ -108,6 +105,21 @@ export async function signOut() {
   const client = requireClient()
   const { error } = await client.auth.signOut()
   if (error) throw error
+}
+
+export async function exportAccountData() {
+  const client = requireClient()
+  const { data, error } = await client.functions.invoke('export-account-data')
+  if (error) throw error
+  return data
+}
+
+export async function deleteAccount() {
+  const client = requireClient()
+  const { error } = await client.functions.invoke('delete-account')
+  if (error) throw error
+  state.session = null
+  state.user = null
 }
 
 export function useAuth() {

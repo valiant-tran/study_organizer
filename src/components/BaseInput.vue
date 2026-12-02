@@ -8,6 +8,7 @@ const props = defineProps({
   placeholder: { type: String, default: '' },
   error: { type: String, default: '' },
   hint: { type: String, default: '' },
+  required: { type: Boolean, default: false },
 })
 
 const model = defineModel({ type: String, default: '' })
@@ -29,6 +30,7 @@ const inputType = computed(() => (isPassword.value && showPassword.value ? 'text
         :placeholder="placeholder"
         :aria-invalid="Boolean(error)"
         :aria-describedby="error || hint ? `${id}-msg` : undefined"
+        :required="required"
         class="block w-full rounded-lg border bg-white px-3.5 py-2.5 text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2"
         :class="[
           error
@@ -47,7 +49,7 @@ const inputType = computed(() => (isPassword.value && showPassword.value ? 'text
         {{ showPassword ? 'Hide' : 'Show' }}
       </button>
     </div>
-    <p v-if="error" :id="`${id}-msg`" class="mt-1.5 text-sm text-red-600">{{ error }}</p>
+    <p v-if="error" :id="`${id}-msg`" class="mt-1.5 text-sm text-red-600" aria-live="polite">{{ error }}</p>
     <p v-else-if="hint" :id="`${id}-msg`" class="mt-1.5 text-sm text-gray-500">{{ hint }}</p>
   </div>
 </template>
