@@ -4,9 +4,15 @@ import { initAuth, useAuth } from '@/lib/auth'
 const routes = [
   {
     path: '/',
+    name: 'landing',
+    component: () => import('@/views/LandingView.vue'),
+    meta: { title: 'Study smarter' },
+  },
+  {
+    path: '/app',
     name: 'home',
     component: () => import('@/views/HomeView.vue'),
-    meta: { requiresAuth: true, title: 'Home' },
+    meta: { requiresAuth: true, title: 'Your study space' },
   },
   {
     path: '/login',

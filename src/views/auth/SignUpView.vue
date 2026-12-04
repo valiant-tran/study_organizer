@@ -30,7 +30,7 @@ async function onSubmit() {
     if (needsConfirmation) {
       confirmationSentTo.value = email
     } else {
-      router.replace('/')
+      router.replace('/app')
     }
   } catch (err) {
     formError.value = friendlyError(err)

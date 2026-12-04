@@ -28,7 +28,7 @@ async function onSubmit() {
   loading.value = true
   try {
     await signIn({ email: form.email.trim(), password: form.password })
-    const redirect = typeof route.query.redirect === 'string' && route.query.redirect.startsWith('/') ? route.query.redirect : '/'
+    const redirect = typeof route.query.redirect === 'string' && route.query.redirect.startsWith('/') ? route.query.redirect : '/app'
     router.replace(redirect)
   } catch (err) {
     formError.value = friendlyError(err)
