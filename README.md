@@ -1,4 +1,4 @@
-# Study Organizer
+# Study Space
 
 > **Study with intention. Remember with evidence.**
 
@@ -132,4 +132,4 @@ the experience before asking visitors to create an account.
 
 **Study Organizer · Built for better learning**
 
-[View the project on GitHub](https://github.com/valiant-tran/study_organizer)
+
