@@ -124,11 +124,6 @@ supabase/        Database SQL, deployment notes, and account Edge Functions
 - Supabase Auth and Postgres persistence
 - Supabase Edge Functions for account export and deletion
 
-## Ownership
-
-The landing page and authenticated Main Page belong to Valiant’s workstream.
-Login and sign-up remain separate auth views so the product page can introduce
-the experience before asking visitors to create an account.
 
 **Study Organizer · Built for better learning**
 
