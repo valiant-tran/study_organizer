@@ -38,7 +38,7 @@ async function onSubmit() {
         If an account exists for <strong>{{ email.trim() }}</strong>, a password reset link is on its way. It may take a minute,
         so check your spam folder too.
       </AlertMessage>
-      <button type="button" class="text-sm font-medium text-blue-700 hover:text-blue-900 hover:underline" @click="sent = false">
+      <button type="button" class="text-sm font-medium text-[#607c35] hover:text-[#182018] hover:underline" @click="sent = false">
         Use a different email
       </button>
     </div>
@@ -49,9 +49,9 @@ async function onSubmit() {
       <BaseButton :loading="loading">{{ loading ? 'Sending…' : 'Send reset link' }}</BaseButton>
     </form>
 
-    <p class="mt-6 text-center text-sm text-gray-600">
+    <p class="mt-6 text-center text-sm text-[#a9aaa9]">
       Remembered it?
-      <RouterLink to="/login" class="font-semibold text-blue-700 hover:text-blue-900 hover:underline">Back to log in</RouterLink>
+      <RouterLink to="/login" class="font-semibold text-[#607c35] hover:text-[#182018] hover:underline">Back to log in</RouterLink>
     </p>
   </AuthLayout>
 </template>

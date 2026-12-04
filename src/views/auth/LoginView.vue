@@ -49,7 +49,7 @@ async function onSubmit() {
       <div>
         <BaseInput v-model="form.password" label="Password" type="password" autocomplete="current-password" :error="errors.password" required />
         <div class="mt-2 text-right">
-          <RouterLink to="/forgot-password" class="text-sm font-medium text-blue-700 hover:text-blue-900 hover:underline">
+          <RouterLink to="/forgot-password" class="text-sm font-medium text-[#607c35] hover:text-[#182018] hover:underline">
             Forgot password?
           </RouterLink>
         </div>
@@ -57,15 +57,15 @@ async function onSubmit() {
 
       <BaseButton :loading="loading">{{ loading ? 'Logging in…' : 'Log in' }}</BaseButton>
 
-      <p class="text-center text-sm text-gray-600">
-        <RouterLink to="/privacy" class="font-medium text-blue-700 hover:text-blue-900 hover:underline">Privacy Policy</RouterLink>
+      <p class="text-center text-sm text-[#a9aaa9]">
+        <RouterLink to="/privacy" class="font-medium text-[#607c35] hover:text-[#182018] hover:underline">Privacy Policy</RouterLink>
         <span aria-hidden="true"> · </span>
-        <RouterLink to="/terms" class="font-medium text-blue-700 hover:text-blue-900 hover:underline">Terms of Service</RouterLink>
+        <RouterLink to="/terms" class="font-medium text-[#607c35] hover:text-[#182018] hover:underline">Terms of Service</RouterLink>
       </p>
 
-      <p class="text-center text-sm text-gray-600">
+      <p class="text-center text-sm text-[#a9aaa9]">
         New here?
-        <RouterLink to="/signup" class="font-semibold text-blue-700 hover:text-blue-900 hover:underline">Create an account</RouterLink>
+        <RouterLink to="/signup" class="font-semibold text-[#607c35] hover:text-[#182018] hover:underline">Create an account</RouterLink>
       </p>
     </form>
   </AuthLayout>

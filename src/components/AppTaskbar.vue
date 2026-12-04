@@ -24,17 +24,17 @@ async function onSignOut() {
 </script>
 
 <template>
-  <header class="sticky top-0 z-30 border-b border-gray-200 bg-white">
+  <header class="sticky top-0 z-30 border-b border-[#ffffff1a] bg-[#101211]">
     <div class="flex h-16 items-center justify-between gap-4 px-4 sm:px-6">
       <AppLogo />
       <div class="flex items-center gap-3 sm:gap-4">
-        <span class="hidden rounded-full bg-blue-600 px-3 py-1 text-sm font-semibold text-white sm:inline">
+        <span class="hidden rounded-full bg-[#d8f56a] px-3 py-1 text-sm font-semibold text-[#101211] sm:inline">
           {{ hoursLabel }}
         </span>
-        <span class="max-w-40 truncate font-medium text-gray-900">{{ displayName }}</span>
+        <span class="max-w-40 truncate font-medium text-[#f4f3ef]">{{ displayName }}</span>
         <button
           type="button"
-          class="rounded-lg border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-900 hover:bg-gray-50"
+          class="rounded-lg border border-[#ffffff2b] px-3 py-1.5 text-sm font-medium text-[#f4f3ef] hover:border-[#d8f56a] hover:text-[#d8f56a]"
           @click="onSignOut"
         >
           Log out

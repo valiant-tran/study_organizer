@@ -43,7 +43,7 @@ async function onSubmit() {
       <AlertMessage>This reset link is invalid or has expired. Please request a new one.</AlertMessage>
       <RouterLink
         to="/forgot-password"
-        class="inline-flex w-full items-center justify-center rounded-lg bg-blue-600 px-4 py-2.5 font-semibold text-white hover:bg-blue-700"
+        class="inline-flex w-full items-center justify-center rounded-lg bg-[#d8f56a] px-4 py-2.5 font-semibold text-[#101211] hover:bg-[#e8ff9b]"
       >
         Request a new link
       </RouterLink>

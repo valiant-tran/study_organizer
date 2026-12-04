@@ -20,7 +20,7 @@ const inputType = computed(() => (isPassword.value && showPassword.value ? 'text
 
 <template>
   <div>
-    <label :for="id" class="mb-1.5 block text-sm font-medium text-gray-900">{{ label }}</label>
+    <label :for="id" class="mb-1.5 block text-sm font-medium text-[#182018]">{{ label }}</label>
     <div class="relative">
       <input
         :id="id"
@@ -31,18 +31,18 @@ const inputType = computed(() => (isPassword.value && showPassword.value ? 'text
         :aria-invalid="Boolean(error)"
         :aria-describedby="error || hint ? `${id}-msg` : undefined"
         :required="required"
-        class="block w-full rounded-lg border bg-white px-3.5 py-2.5 text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2"
+        class="block w-full rounded-lg border bg-white px-3.5 py-2.5 text-[#182018] placeholder:text-gray-400 focus:outline-none focus:ring-2"
         :class="[
           error
             ? 'border-red-400 focus:border-red-500 focus:ring-red-200'
-            : 'border-gray-300 focus:border-blue-600 focus:ring-blue-200',
+            : 'border-gray-300 focus:border-[#78944b] focus:ring-[#e5f7ad]',
           isPassword ? 'pr-16' : '',
         ]"
       />
       <button
         v-if="isPassword"
         type="button"
-        class="absolute inset-y-0 right-0 px-3.5 text-sm font-medium text-blue-700 hover:text-blue-900"
+        class="absolute inset-y-0 right-0 px-3.5 text-sm font-medium text-[#607c35] hover:text-[#182018]"
         :aria-label="showPassword ? 'Hide password' : 'Show password'"
         @click="showPassword = !showPassword"
       >

@@ -51,7 +51,7 @@ async function onSubmit() {
       </AlertMessage>
       <RouterLink
         to="/login"
-        class="inline-flex w-full items-center justify-center rounded-lg bg-blue-600 px-4 py-2.5 font-semibold text-white hover:bg-blue-700"
+        class="inline-flex w-full items-center justify-center rounded-lg bg-[#d8f56a] px-4 py-2.5 font-semibold text-[#101211] hover:bg-[#e8ff9b]"
       >
         Go to log in
       </RouterLink>
@@ -74,19 +74,19 @@ async function onSubmit() {
 
       <BaseButton :loading="loading">{{ loading ? 'Creating account…' : 'Sign up' }}</BaseButton>
 
-      <p class="text-center text-sm text-gray-600">
-        <RouterLink to="/privacy" class="font-medium text-blue-700 hover:text-blue-900 hover:underline">Privacy Policy</RouterLink>
+      <p class="text-center text-sm text-[#a9aaa9]">
+        <RouterLink to="/privacy" class="font-medium text-[#607c35] hover:text-[#182018] hover:underline">Privacy Policy</RouterLink>
         <span aria-hidden="true"> · </span>
-        <RouterLink to="/terms" class="font-medium text-blue-700 hover:text-blue-900 hover:underline">Terms of Service</RouterLink>
+        <RouterLink to="/terms" class="font-medium text-[#607c35] hover:text-[#182018] hover:underline">Terms of Service</RouterLink>
       </p>
 
-      <p class="text-center text-sm leading-6 text-gray-600">
+      <p class="text-center text-sm leading-6 text-[#a9aaa9]">
         By creating an account, you agree to our Terms of Service and acknowledge our Privacy Policy.
       </p>
 
-      <p class="text-center text-sm text-gray-600">
+      <p class="text-center text-sm text-[#a9aaa9]">
         Already have an account?
-        <RouterLink to="/login" class="font-semibold text-blue-700 hover:text-blue-900 hover:underline">Log in</RouterLink>
+        <RouterLink to="/login" class="font-semibold text-[#607c35] hover:text-[#182018] hover:underline">Log in</RouterLink>
       </p>
     </form>
   </AuthLayout>
