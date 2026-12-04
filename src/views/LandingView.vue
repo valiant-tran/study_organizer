@@ -27,14 +27,14 @@ const steps = [
         <div class="hero-copy">
           <p class="eyebrow-light"><span class="eyebrow-line"></span> A better study system</p>
           <h1 id="hero-title">Study with intention.<br /><span>Remember with evidence.</span></h1>
-          <p class="hero-lede">Study Organizer turns scattered study time into a calm, repeatable practice—built around what helps learning stick.</p>
+          <p class="hero-lede">Study Space turns scattered study time into a calm, repeatable practice—built around what helps learning stick.</p>
           <div class="hero-actions"><RouterLink to="/signup" class="hero-primary">Start organizing <span aria-hidden="true">↗</span></RouterLink><a href="#science" class="hero-secondary">See the reasoning <span aria-hidden="true">↓</span></a></div>
           <p class="hero-note"><span class="status-dot"></span> No noise. No tracking. Just your study system.</p>
         </div>
         <div class="hero-visual" aria-label="Preview of the Study Organizer workspace">
           <div class="orb orb-one"></div><div class="orb orb-two"></div>
           <div class="workspace-preview">
-            <div class="preview-top"><span class="preview-logo"><b>S</b> studyspace</span><span class="preview-user">VALIANT · 4.8 hrs</span></div>
+            <div class="preview-top"><span class="preview-logo"><b>S</b> studyspace</span><span class="preview-user">YOUR NAME · 4.8 hrs</span></div>
             <div class="preview-body"><div class="preview-sidebar"><span class="preview-label">YOUR SUBJECTS</span><span class="preview-subject active"><i></i> Biology <small>6</small></span><span class="preview-subject"><i></i> Statistics <small>4</small></span><span class="preview-subject"><i></i> History <small>3</small></span><span class="preview-add">＋ Add subject</span></div><div class="preview-main"><span class="preview-kicker">SUBJECT SPACE</span><h2>Biology</h2><p>Cell systems, genetics, and the living world.</p><div class="preview-stats"><span><b>4.8 h</b>TIME INVESTED</span><span><b>6</b>SESSIONS</span></div><div class="preview-session"><span class="session-icon">✳</span><span><b>Cellular respiration</b><small>Today · 55 min</small></span><strong>✓</strong></div><div class="preview-session muted-session"><span class="session-icon">↗</span><span><b>DNA replication</b><small>Yesterday · 42 min</small></span><strong>✓</strong></div></div></div>
           </div>
         </div>
