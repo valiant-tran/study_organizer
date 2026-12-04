@@ -1,77 +1,135 @@
 # Study Organizer
 
-A study companion for setting clear goals, tracking focused study sessions, and reflecting on what you learned.
+> **Study with intention. Remember with evidence.**
 
+Study Organizer turns scattered study time into a calm, repeatable practice.
+Choose a subject, run a focused session, and reflect while the material is still
+fresh.
 
-## Tech stack
+[Product](#the-product) · [The method](#the-method) · [Why it works](#why-it-works) · [Run locally](#run-locally)
 
-- Vue 3 with Vite (JavaScript)
-- Tailwind CSS
-- Supabase for authenticated persistence, with local demo storage when it is not configured
+## The product
+
+Study Organizer gives every subject a dedicated space for the work that matters:
+
+- **Subject spaces** — Keep courses, topics, notes, and reflections together.
+- **Focused sessions** — Record what you studied, how long you worked, and what you covered.
+- **Useful history** — Revisit completed sessions instead of starting from a blank page.
+- **Account-backed storage** — Save your workspace securely with Supabase and access it after signing in.
+- **Account controls** — Download your data as JSON or permanently delete your account.
+
+## The method
+
+The workflow is intentionally small:
+
+1. **Choose a subject** — Give every course its own space.
+2. **Start a focused session** — Capture the topic and the time.
+3. **Reflect while it is fresh** — Save the insight you want to remember.
+
+## Why it works
+
+Good study tools should do more than count minutes. Study Organizer is designed
+around three durable learning behaviors:
+
+| Principle | In the app |
+| --- | --- |
+| **Retrieve, don’t reread** | Finish sessions with a reflection that asks you to bring ideas back from memory. |
+| **Make the gaps visible** | Explain topics in your own words so the next review target is easier to spot. |
+| **Build a record that compounds** | Keep subjects, topics, and reflections together so the next session has a clear place to start. |
 
 ## Run locally
 
-Requires Node.js 20.19+ or 22.12+.
+Requires Node.js `20.19+` or `22.12+`.
 
-    npm install
-    npm run dev
+```bash
+npm install
+npm run dev
+```
 
-Create a production build with `npm run build`.
+Create a production build with:
+
+```bash
+npm run build
+```
+
+## Routes
+
+- `/` — Public product landing page
+- `/login` — Existing login page
+- `/signup` — Existing sign-up page
+- `/app` — Authenticated study workspace
+- `/forgot-password` — Password reset request
+- `/reset-password` — Password update flow
+- `/privacy` — Privacy Policy placeholder
+- `/terms` — Terms of Service placeholder
 
 ## Supabase setup
 
-Copy `.env.example` to `.env` and set `VITE_SUPABASE_URL` and
-`VITE_SUPABASE_ANON_KEY` to your Supabase project URL and publishable/anon key.
-Apply `supabase/setup.sql` in the Supabase SQL editor. It creates the profile,
-subject, and study-session tables with row-level security scoped to the signed-in
-user. Do not put a service-role key in the frontend.
+Copy `.env.example` to `.env` and set:
 
-The public `/privacy` and `/terms` routes are structured placeholders. Replace
-the bracketed controller and contact details, and have the final legal text
-reviewed before launch.
+```bash
+VITE_SUPABASE_URL=your-project-url
+VITE_SUPABASE_ANON_KEY=your-publishable-or-anon-key
+```
 
-### Auth and EU deployment checklist
+Run `supabase/setup.sql` in the Supabase SQL Editor. It creates the profile,
+subject, and study-session tables with Row Level Security scoped to the signed-in
+user. Never put a service-role key in the frontend.
 
-Hosted Supabase project settings cannot be changed by frontend code. Before
-launch, configure the Supabase Dashboard as follows:
+For deployment guidance, including EU region selection, password policy, rate
+limits, redirect URLs, and Edge Functions, see
+[`supabase/DEPLOYMENT.md`](supabase/DEPLOYMENT.md).
 
-- Create or migrate the project in an EU region, such as Frankfurt (`eu-central-1`), where available.
-- Set Authentication → Password security to a minimum length of 12 characters and enable leaked-password protection where available.
-- Configure Authentication → Rate Limits for sign-in, sign-up, password reset, and email verification; keep the provider defaults or stricter values appropriate for the service.
-- Set the Site URL and redirect URLs to the actual HTTPS production origin and `/reset-password` route.
-- Deploy the account functions in `supabase/functions/` with the Supabase CLI. They require the platform-provided `SUPABASE_SERVICE_ROLE_KEY`; never expose that key as a `VITE_` variable or commit it.
+### Account data functions
 
-The app only persists the strictly necessary Supabase authentication session in
+Deploy the privacy controls after linking the Supabase project:
+
+```bash
+supabase functions deploy export-account-data
+supabase functions deploy delete-account
+```
+
+The hosted runtime supplies `SUPABASE_SERVICE_ROLE_KEY` to these functions. The
+key must never be exposed as a `VITE_` variable or committed to the repository.
+
+### Privacy and tracking
+
+The app persists only the strictly necessary Supabase authentication session in
 browser storage. It includes no analytics, advertising, Sentry, or other
-non-essential third-party scripts. If one is added later, load it only after a
-separate, explicit consent choice.
+non-essential third-party scripts. If optional tracking is added later, load it
+only after a separate, explicit consent choice.
 
-For password reset, set the Supabase Site URL to `http://localhost:5173` and
-add `http://localhost:5173/reset-password` as a Redirect URL.
+The public legal pages are structured placeholders. Replace the bracketed data
+controller and contact details, then have the final text reviewed before launch:
 
-Until Supabase is configured, the app uses browser local storage without sample
-subjects. Configured Supabase access requires a signed-in user; the Login
-The authentication pages are available at `/login`, `/signup`,
-`/forgot-password`, and `/reset-password`.
+- [`/privacy`](src/views/PrivacyView.vue)
+- [`/terms`](src/views/TermsView.vue)
 
-## File layout
+## Project map
 
-    src/components/  Reusable interface pieces and auth controls
-    src/data/        Sample data, summary helpers, and persistence adapter
-    src/lib/         Supabase client and auth helpers
-    src/layouts/     Authentication layout
-    src/router/      Auth-aware application routes
-    src/views/       Home and authentication views
-    supabase/        Profile, study-data SQL, and account Edge Functions
-    src/pages/       Main Page workspace
-    src/App.vue      App composition
-    src/main.js      Vue entry point and global styles
-    src/style.css    Tailwind directives and shared visual styles
-    index.html       Vite document shell
-    vite.config.js   Vue/Vite configuration
+```text
+src/components/  Reusable interface pieces, modals, and account controls
+src/data/        Subject and study-session persistence
+src/lib/         Supabase client, authentication, and validation
+src/layouts/     Authentication layout
+src/pages/       Authenticated study workspace
+src/views/       Landing, legal, home, and authentication views
+supabase/        Database SQL, deployment notes, and account Edge Functions
+```
 
-The Main Page supports subject overview, navigation, filtering, and adding,
-editing, and deleting subjects and study sessions. Subjects and study-session
-records persist in Supabase after the SQL setup and authentication are
-configured. Signed-in users can download their data or request account deletion
-from Account & Privacy.
+## Tech stack
+
+- Vue 3 with Vite and JavaScript
+- Tailwind CSS
+- Supabase Auth and Postgres persistence
+- Supabase Edge Functions for account export and deletion
+
+## Ownership
+
+The landing page and authenticated Main Page belong to Valiant’s workstream.
+Login and sign-up remain separate auth views so the product page can introduce
+the experience before asking visitors to create an account.
+
+**Study Organizer · Built for better learning**
+
+[View the project on GitHub](https://github.com/valiant-tran/study_organizer)
