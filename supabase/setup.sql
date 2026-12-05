@@ -1,4 +1,4 @@
--- Study Organizer complete database setup.
+-- Study Space complete database setup.
 -- Run this entire script in Supabase Dashboard -> SQL Editor.
 -- It is safe to run more than once.
 

@@ -17,7 +17,7 @@ const steps = [
 <template>
   <div class="landing-page">
     <header class="landing-nav">
-      <RouterLink to="/" class="landing-brand" aria-label="Study Organizer home"><span class="brand-mark">S</span><span>study<span class="brand-accent">space</span></span></RouterLink>
+      <RouterLink to="/" class="landing-brand" aria-label="Study Space home"><span class="brand-mark">S</span><span>study<span class="brand-accent">space</span></span></RouterLink>
       <nav class="landing-links" aria-label="Main navigation"><a href="#product">Product</a><a href="#method">The method</a><a href="#science">Why it works</a></nav>
       <div class="landing-actions"><RouterLink to="/login" class="landing-login">Log in</RouterLink><RouterLink to="/signup" class="landing-signup">Sign up <span aria-hidden="true">↗</span></RouterLink></div>
     </header>
@@ -31,7 +31,7 @@ const steps = [
           <div class="hero-actions"><RouterLink to="/signup" class="hero-primary">Start organizing <span aria-hidden="true">↗</span></RouterLink><a href="#science" class="hero-secondary">See the reasoning <span aria-hidden="true">↓</span></a></div>
           <p class="hero-note"><span class="status-dot"></span> No noise. No tracking. Just your study system.</p>
         </div>
-        <div class="hero-visual" aria-label="Preview of the Study Organizer workspace">
+        <div class="hero-visual" aria-label="Preview of the Study Space workspace">
           <div class="orb orb-one"></div><div class="orb orb-two"></div>
           <div class="workspace-preview">
             <div class="preview-top"><span class="preview-logo"><b>S</b> studyspace</span><span class="preview-user">YOUR NAME · 4.8 hrs</span></div>
@@ -44,11 +44,11 @@ const steps = [
 
       <section id="science" class="landing-section science-section" aria-labelledby="science-title"><div class="science-heading"><p class="eyebrow-light"><span class="eyebrow-line"></span> The reasoning</p><h2 id="science-title">Designed around<br /><span>how memory works.</span></h2><p>Good study tools should do more than count minutes. They should make the behaviors behind durable learning easier to repeat.</p></div><div class="principle-list"><article v-for="principle in principles" :key="principle[0]" class="principle-row"><span class="principle-number">{{ principle[0] }}</span><div><h3>{{ principle[1] }}</h3><p>{{ principle[2] }}</p></div><span class="principle-arrow" aria-hidden="true">↗</span></article></div></section>
 
-      <section class="landing-quote" aria-label="Study Organizer statement"><p>“The goal is not to study more.<br /><span>It is to remember more of what matters.”</span></p><div class="quote-line"></div><span class="quote-caption">A clearer way forward for every study session.</span></section>
+      <section class="landing-quote" aria-label="Study Space statement"><p>“The goal is not to study more.<br /><span>It is to remember more of what matters.”</span></p><div class="quote-line"></div><span class="quote-caption">A clearer way forward for every study session.</span></section>
       <section class="landing-cta" aria-labelledby="cta-title"><div><p class="eyebrow-light"><span class="eyebrow-line"></span> Your next session starts here</p><h2 id="cta-title">Make your effort<br /><span>easy to return to.</span></h2></div><RouterLink to="/signup" class="hero-primary">Create your study space <span aria-hidden="true">↗</span></RouterLink></section>
     </main>
 
-    <footer class="landing-footer"><RouterLink to="/" class="landing-brand"><span class="brand-mark">S</span><span>study<span class="brand-accent">space</span></span></RouterLink><span>Study Organizer · Built for better learning</span><div class="footer-links"><RouterLink to="/privacy">Privacy</RouterLink><RouterLink to="/terms">Terms</RouterLink><a :href="githubUrl" target="_blank" rel="noreferrer">GitHub ↗</a></div></footer>
+    <footer class="landing-footer"><RouterLink to="/" class="landing-brand"><span class="brand-mark">S</span><span>study<span class="brand-accent">space</span></span></RouterLink><span>Study Space · Built for better learning</span><div class="footer-links"><RouterLink to="/privacy">Privacy</RouterLink><RouterLink to="/terms">Terms</RouterLink><a :href="githubUrl" target="_blank" rel="noreferrer">GitHub ↗</a></div></footer>
   </div>
 </template>
 

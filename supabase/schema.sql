@@ -1,4 +1,4 @@
--- Study Organizer: user profiles
+-- Study Space: user profiles
 -- Run this once in Supabase Dashboard -> SQL Editor.
 --
 -- Supabase Auth (auth.users) already stores the email and a securely hashed

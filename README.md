@@ -2,7 +2,7 @@
 
 > **Study with intention. Remember with evidence.**
 
-Study Organizer turns scattered study time into a calm, repeatable practice.
+Study Space turns scattered study time into a calm, repeatable practice.
 Choose a subject, run a focused session, and reflect while the material is still
 fresh.
 
@@ -10,7 +10,7 @@ fresh.
 
 ## The product
 
-Study Organizer gives every subject a dedicated space for the work that matters:
+Study Space gives every subject a dedicated space for the work that matters:
 
 - **Subject spaces** — Keep courses, topics, notes, and reflections together.
 - **Focused sessions** — Record what you studied, how long you worked, and what you covered.
@@ -28,7 +28,7 @@ The workflow is intentionally small:
 
 ## Why it works
 
-Good study tools should do more than count minutes. Study Organizer is designed
+Good study tools should do more than count minutes. Study Space is designed
 around three durable learning behaviors:
 
 | Principle | In the app |
@@ -125,6 +125,6 @@ supabase/        Database SQL, deployment notes, and account Edge Functions
 - Supabase Edge Functions for account export and deletion
 
 
-**Study Organizer · Built for better learning**
+**Study Space · Built for better learning**
 
 
